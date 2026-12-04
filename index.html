@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MazdoorPak — Daily-Wage Work Finder (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">M</span> MazdoorPak</div>
+  <p class="tagline">Work before dawn. Paid in full by dusk. — Daily-wage work finder for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — every person, rate, job post, booking number and date shown here is invented for this UX concept demo. These are NOT real jobs. The minimum-wage figures (Punjab Rs 40,000 a month, notified 8 Sep 2025, effective 1 Jul 2025) and the market rate bands are indicative 2026 facts, not quotes from any employer. Always get the rate, the thekedar's cut and the pay day in writing from the employer you work for.</p>
+</header>
+
+<nav class="tabs" aria-label="MazdoorPak sections">
+  <button id="tab-board" class="tab-btn active" data-tab="board">Work Board</button>
+  <button id="tab-checker" class="tab-btn" data-tab="checker">Wage Checker</button>
+  <button id="tab-work" class="tab-btn" data-tab="work">My Work</button>
+  <button id="tab-spotter" class="tab-btn" data-tab="spotter">Spotter</button>
+</nav>
+
+<main>
+  <!-- Work board -->
+  <section class="card" id="section-board">
+    <p class="eyebrow">WORK BOARD — LAHORE · 4 DEC 2026</p>
+    <h2>Work before dawn. Paid in full by dusk.</h2>
+    <p class="hint">Pakistan's daily-wage workers — masons, helpers, plumbers, electricians, painters, loaders — find work by standing at a chowk at dawn or through a thekedar who takes a cut. No published daily rates: a mason gets Rs 1,800 one day and Rs 1,200 the next for the same work. Wages go unpaid at dusk — "kal aana" — with no record of who owes what. December–January is the slowest season: construction slows, work dries up, families borrow for food.</p>
+    <div class="verify-row">
+      <label>Search work
+        <input id="board-search" type="text" value="" placeholder="Try: mason, Gulberg, wiring">
+      </label>
+      <label>City
+        <select id="board-city"></select>
+      </label>
+      <label class="check-label">Verified only
+        <input id="board-verified-only" type="checkbox">
+      </label>
+    </div>
+    <div id="board-trade-filters" class="verify-row"></div>
+    <p id="board-result"></p>
+    <div id="board-jobs"></div>
+    <h3>Lahore daily rates — what each trade gets</h3>
+    <div id="board-rates"></div>
+    <h3>Daily rates by city — 6 trades, 6 cities</h3>
+    <div id="board-city-rates"></div>
+    <p id="board-rates-note" class="hint"></p>
+  </section>
+
+  <!-- Wage checker -->
+  <section class="card" id="section-checker" style="display:none">
+    <p class="eyebrow">WAGE CHECKER — PUNJAB MINIMUM RS 1,538/DAY</p>
+    <h2>Is Rs 1,500 a day a fair wage? No. It is Rs 38 below the minimum.</h2>
+    <p class="hint">The Punjab minimum wage is Rs 40,000 a month, notified 8 Sep 2025 and effective 1 Jul 2025. Over 26 working days that is Rs 1,538 a day. Type the rate you were quoted and see where it stands — then see what the thekedar keeps, and what a full week at the Lahore rate is worth.</p>
+    <h3>Check a quoted rate against the Punjab minimum</h3>
+    <div class="verify-row">
+      <label>Quoted daily rate (Rs)
+        <input id="check-rate" type="number" value="1500" min="0" step="50">
+      </label>
+      <label>Your trade
+        <select id="check-trade"></select>
+      </label>
+      <button id="check-btn">Check my wage</button>
+    </div>
+    <div id="check-result"></div>
+    <p id="check-note" class="hint"></p>
+    <h3>The thekedar cut — what you actually take home</h3>
+    <div class="verify-row">
+      <label>Quoted rate per day (Rs)
+        <input id="cut-quoted" type="number" value="1500" min="1" step="50">
+      </label>
+      <label>Thekedar keeps per day (Rs)
+        <input id="cut-amount" type="number" value="300" min="0" step="50">
+      </label>
+      <label>Days worked
+        <input id="cut-days" type="number" value="5" min="1" step="1">
+      </label>
+      <button id="cut-btn">Work out the cut</button>
+    </div>
+    <div id="cut-result"></div>
+    <h3>Weekly earnings — rate x days</h3>
+    <div class="verify-row">
+      <label>Your trade
+        <select id="week-trade"></select>
+      </label>
+      <label>Days worked this week
+        <input id="week-days" type="number" value="5" min="1" step="1">
+      </label>
+      <button id="week-btn">Work out the week</button>
+    </div>
+    <div id="week-result"></div>
+  </section>
+
+  <!-- My Work -->
+  <section class="card" id="section-work" style="display:none">
+    <p class="eyebrow">MY WORK — MZD-2026-4812 · GULBERG III, LAHORE · 4 DEC 2026</p>
+    <h2>MZD-2026-4812. Rs 7,200 owed, due 5 Dec.</h2>
+    <p class="hint">Look up a job by booking number and see every stage — posted, accepted, work started, days worked, payment due, paid in full. Muhammad Ramzan, 42, mason from Lahore with 20 years' experience, worked 4 days on a house in Gulberg III, 1–4 Dec 2026, at an agreed Rs 1,800 a day — below the Rs 2,400 Lahore mason rate. Total Rs 7,200, paid Rs 0, owed Rs 7,200. Balance due 5 Dec 2026 — "kal aana" each evening.</p>
+    <div class="verify-row">
+      <label>Booking number
+        <input id="booking-search" type="text" value="MZD-2026-4812" placeholder="Try: MZD-2026-4812">
+      </label>
+      <button id="booking-btn">Track my work</button>
+    </div>
+    <p class="hint">Try the sample booking:</p>
+    <div class="verify-row">
+      <button id="sample-booking" class="secondary">MZD-2026-4812 · Muhammad Ramzan, mason, Gulberg III, Lahore</button>
+    </div>
+    <div id="booking-result"></div>
+    <div id="booking-progress"></div>
+    <h3>Work timeline — 6 stages</h3>
+    <div id="booking-timeline"></div>
+    <p id="booking-summary"></p>
+    <h3>Record a payment</h3>
+    <p class="hint">When the employer pays — any amount, any day — record it here. The receipt is saved in your browser and the paid and owed totals update.</p>
+    <div class="verify-row">
+      <label>Amount received (Rs)
+        <input id="receipt-amount" type="number" min="1" step="100" placeholder="e.g. 3600">
+      </label>
+      <label>Date paid
+        <input id="receipt-date" type="date" value="2026-12-05">
+      </label>
+      <button id="receipt-btn">Record this payment</button>
+    </div>
+    <p id="receipt-msg" class="hint"></p>
+    <div id="receipts-list"></div>
+    <p id="receipts-summary"></p>
+    <h3>Before you start — 6 checks</h3>
+    <div id="checklist-list"></div>
+    <p id="checklist-progress"></p>
+    <div class="alert ok"><strong>MUHAMMAD RAMZAN, 42, LAHORE — MASON, 20 YEARS' EXPERIENCE, FAMILY OF 6</strong><p>Illustrative proto-persona — a design hypothesis, not an interviewed participant. He stands at the chowk at dawn; the work board is the chowk, with the rate written down before the first brick.</p></div>
+  </section>
+
+  <!-- Spotter -->
+  <section class="card" id="section-spotter" style="display:none">
+    <p class="eyebrow">WAGE SPOTTER — 8 FLAGS · MINIMUM-WAGE QUIZ</p>
+    <h2>Spot the trap. Before you lift a brick.</h2>
+    <p class="hint">Muhammad Ramzan, 42, Lahore — mason, 20 years' experience, family of 6. He was quoted Rs 1,800 a day and told "kal aana" every evening; four days of work, Rs 7,200, still unpaid. Test yourself on the eight traps every daily-wage worker should know, then check the full list of flags.</p>
+    <h3>The wage trap — true or false?</h3>
+    <p class="hint">Eight statements. Call each one true or false, then check your score. 8 of 8 right means you know the traps before anyone asks you for a registration fee.</p>
+    <div id="quiz-list"></div>
+    <div class="verify-row">
+      <button id="quiz-btn">Check my score</button>
+    </div>
+    <div id="quiz-result"></div>
+    <h3>All 8 traps</h3>
+    <div id="flags-list"></div>
+    <h3>Know your rights</h3>
+    <div id="rights-strip"></div>
+    <div class="alert ok"><strong>IF THEY ASK FOR MONEY FIRST, THERE IS NO JOB</strong><p>Real work never charges the worker to start. Get the rate, the thekedar's cut and the pay day in writing — and a receipt for every payment.</p></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>MazdoorPak is an unofficial UX concept by Muhammad Abbas Khan — not an employer, not a labour office, and not affiliated with any employer, thekedar or government office named here. All people, rates, job posts, booking numbers and dates are sample data. The Punjab minimum-wage figure (Rs 40,000 a month, notified 8 Sep 2025, effective 1 Jul 2025; Rs 1,538 a day for 26 working days), the federal/ICT figure (Rs 40,700 a month) and the Sindh figure (Rs 43,000 a month) and the market rate bands are indicative 2026 facts, not quotes — always get the rate, the thekedar's cut and the pay day in writing from the employer you work for.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
